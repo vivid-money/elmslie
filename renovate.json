@@ -10,6 +10,13 @@
   "prHourlyLimit": 0,
   "labels": ["dependencies"],
   "commitMessageAction": "bump",
+  "hostRules": [
+    {
+      "matchHost": "repo.maven.apache.org",
+      "concurrentRequestLimit": 2,
+      "maxRequestsPerSecond": 2
+    }
+  ],
   "customManagers": [
     {
       "customType": "regex",
@@ -21,6 +28,15 @@
     }
   ],
   "packageRules": [
+    {
+      "matchPackageNames": ["money.vivid.elmslie:build-logic"],
+      "enabled": false
+    },
+    {
+      "matchDatasources": ["maven"],
+      "matchPackageNames": ["/^androidx\\./", "/^com\\.android($|[:.])/", "/^com\\.google\\.android\\./"],
+      "registryUrls": ["https://dl.google.com/android/maven2/"]
+    },
     {
       "matchPackageNames": ["*"],
       "semanticCommitType": "build",
