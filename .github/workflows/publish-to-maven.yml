@@ -19,7 +19,7 @@ jobs:
       - name: Setup node
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
 
       - name: Validate Gradle Wrapper
         uses: gradle/actions/wrapper-validation@v6
